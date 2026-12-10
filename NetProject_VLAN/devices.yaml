@@ -1,0 +1,19 @@
+
+devices:
+  - name: MT4
+    device_type: mikrotik_routeros
+    host: 192.168.56.14
+    username: admin
+    port: 22
+
+  - name: MT5
+    device_type: mikrotik_routeros
+    host: 192.168.56.15
+    username: admin
+    port: 22
+
+  - name: MT6
+    device_type: mikrotik_routeros
+    host: 192.168.56.16
+    username: admin
+    port: 22

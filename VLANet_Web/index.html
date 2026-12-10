@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VLANet Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h1>VLAN<span>et</span></h1>
+
+        <p>Network Management System</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#topology">Network Topology</a>
+            <a href="#devices">Live Devices</a>
+            <a href="#vlans">VLAN Assignments</a>
+            <a href="#results">Test Results</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            MikroTik · Python · EVE-NG
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header id="dashboard">
+
+            <div>
+                <p class="subtitle">NETWORK AUTOMATION</p>
+                <h1>VLANet Dashboard</h1>
+                <p>Monitor and verify your network configurations.</p>
+            </div>
+
+            <span class="badge">Local Network</span>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Devices</p>
+                <h2>3</h2>
+                <small>MT4, MT5, MT6</small>
+            </div>
+
+            <div class="card">
+                <p>Configured VLANs</p>
+                <h2>2</h2>
+                <small>Faculty and Student</small>
+            </div>
+
+            <div class="card">
+                <p>Workstations</p>
+                <h2>3</h2>
+                <small>PC1, PC2, PC3</small>
+            </div>
+
+            <div class="card">
+                <p>Successful Live Reads</p>
+                <h2 id="online-count">--</h2>
+                <small>Refresh to check</small>
+            </div>
+
+        </section>
+
+        <section class="panel" id="topology">
+
+            <h2>Network Topology</h2>
+
+            <p>Recorded network design</p>
+
+            <div class="topology">
+
+                <div class="management">
+                    Management Network
+                    <small>192.168.56.0/24</small>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="router-row">
+
+                    <div class="node">
+                        <h3>MT4</h3>
+                        <small>192.168.56.14</small>
+                    </div>
+
+                    <div class="trunk">Trunk</div>
+
+                    <div class="node">
+                        <h3>MT5</h3>
+                        <small>192.168.56.15</small>
+                    </div>
+
+                    <div class="trunk">Trunk</div>
+
+                    <div class="node">
+                        <h3>MT6</h3>
+                        <small>192.168.56.16</small>
+                    </div>
+
+                </div>
+
+                <div class="pc-row">
+
+                    <div class="pc faculty">
+                        <h3>PC1</h3>
+                        <small>MT4 — ether2</small>
+                        <p>10.10.10.11</p>
+                        <span>VLAN 10</span>
+                    </div>
+
+                    <div class="pc student">
+                        <h3>PC2</h3>
+                        <small>MT5 — ether3</small>
+                        <p>10.10.20.12</p>
+                        <span>VLAN 20</span>
+                    </div>
+
+                    <div class="pc faculty">
+                        <h3>PC3</h3>
+                        <small>MT6 — ether2</small>
+                        <p>10.10.10.13</p>
+                        <span>VLAN 10</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="devices">
+
+            <h2>Live Device Monitoring</h2>
+
+            <p>
+                Enter the SSH passwords of your MikroTik devices.
+                Passwords are not saved by the dashboard.
+            </p>
+
+            <form id="device-form">
+
+                <div class="password-grid">
+
+                    <label>
+                        MT4 Password
+                        <input type="password"
+                               id="mt4"
+                               placeholder="Enter password"
+                               required>
+                    </label>
+
+                    <label>
+                        MT5 Password
+                        <input type="password"
+                               id="mt5"
+                               placeholder="Enter password"
+                               required>
+                    </label>
+
+                    <label>
+                        MT6 Password
+                        <input type="password"
+                               id="mt6"
+                               placeholder="Enter password"
+                               required>
+                    </label>
+
+                </div>
+
+                <button type="submit" id="refresh-button">
+                    Refresh All Devices
+                </button>
+
+            </form>
+
+            <p id="status-message">
+                Waiting for connection...
+            </p>
+
+            <div id="device-results"></div>
+
+        </section>
+
+        <section class="panel" id="vlans">
+
+            <h2>VLAN Assignments</h2>
+
+            <p>Recorded baseline configuration</p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Device</th>
+                            <th>Interface</th>
+                            <th>VLAN ID</th>
+                            <th>Department</th>
+                            <th>Workstation</th>
+                            <th>IP Address</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>MT4</td>
+                            <td>ether2</td>
+                            <td>10</td>
+                            <td>Faculty</td>
+                            <td>PC1</td>
+                            <td>10.10.10.11/24</td>
+                        </tr>
+
+                        <tr>
+                            <td>MT5</td>
+                            <td>ether3</td>
+                            <td>20</td>
+                            <td>Student</td>
+                            <td>PC2</td>
+                            <td>10.10.20.12/24</td>
+                        </tr>
+
+                        <tr>
+                            <td>MT6</td>
+                            <td>ether2</td>
+                            <td>10</td>
+                            <td>Faculty</td>
+                            <td>PC3</td>
+                            <td>10.10.10.13/24</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="results">
+
+            <h2>CRUD Functionality Results</h2>
+
+            <p>Recorded CLI project tests, not live retests.</p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Operation</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Create</td>
+                            <td>Create VLAN</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Create</td>
+                            <td>Assign Access Port</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Read</td>
+                            <td>Show VLANs</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Read</td>
+                            <td>Show Port Assignments</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Update</td>
+                            <td>Rename VLAN</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Update</td>
+                            <td>Change Port VLAN</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Delete</td>
+                            <td>Delete VLAN</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Delete</td>
+                            <td>Reset Access Port</td>
+                            <td class="success">Passed</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Network Connectivity Tests</h2>
+
+            <p>Recorded ping results</p>
+
+            <div class="test-grid">
+
+                <div class="test-card">
+                    <h3>Same VLAN</h3>
+                    <p>PC3 to PC1</p>
+                    <h2 class="success">5/5 Replies</h2>
+                    <small>0% packet loss</small>
+                </div>
+
+                <div class="test-card">
+                    <h3>VLAN Isolation</h3>
+                    <p>PC2 to PC1 — same-subnet test</p>
+                    <h2 class="success">Isolated</h2>
+                    <small>Expected unreachable result</small>
+                </div>
+
+                <div class="test-card">
+                    <h3>VLAN Reassignment</h3>
+                    <p>PC2 to PC1 and PC3</p>
+                    <h2 class="success">10/10 Replies</h2>
+                    <small>After changing PC2 to VLAN 10</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            VLANet Management System | Networking Project
+        </footer>
+
+    </main>
+
+    <script>
+
+        const form = document.getElementById("device-form");
+
+        const results = document.getElementById(
+            "device-results"
+        );
+
+        const statusMessage = document.getElementById(
+            "status-message"
+        );
+
+        const refreshButton = document.getElementById(
+            "refresh-button"
+        );
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const passwords = {
+                MT4: document.getElementById("mt4").value,
+                MT5: document.getElementById("mt5").value,
+                MT6: document.getElementById("mt6").value
+            };
+
+            form.reset();
+
+            refreshButton.disabled = true;
+
+            statusMessage.textContent =
+                "Connecting to MikroTik devices...";
+
+            results.replaceChildren();
+
+            document.getElementById(
+                "online-count"
+            ).textContent = "--";
+
+            try {
+
+                const response = await fetch("/api/devices", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({ passwords })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Request failed."
+                    );
+                }
+
+                let online = 0;
+
+                data.forEach(device => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "device-card";
+
+                    const heading = document.createElement("h3");
+
+                    heading.textContent =
+                        device.name + " — " + device.host;
+
+                    card.appendChild(heading);
+
+                    const status = document.createElement("p");
+
+                    if (device.success) {
+
+                        online++;
+
+                        status.className = "success";
+
+                        status.textContent =
+                            "Configuration read successfully";
+
+                        card.appendChild(status);
+
+                        const vlanTitle =
+                            document.createElement("h4");
+
+                        vlanTitle.textContent = "VLAN Configuration";
+
+                        const vlanOutput =
+                            document.createElement("pre");
+
+                        vlanOutput.textContent = device.vlans;
+
+                        const portTitle =
+                            document.createElement("h4");
+
+                        portTitle.textContent = "Port Assignments";
+
+                        const portOutput =
+                            document.createElement("pre");
+
+                        portOutput.textContent = device.ports;
+
+                        card.append(
+                            vlanTitle,
+                            vlanOutput,
+                            portTitle,
+                            portOutput
+                        );
+
+                    } else {
+
+                        status.className = "failed";
+
+                        status.textContent = device.error;
+
+                        card.appendChild(status);
+
+                    }
+
+                    results.appendChild(card);
+
+                });
+
+                document.getElementById(
+                    "online-count"
+                ).textContent = online + "/3";
+
+                statusMessage.textContent =
+                    "Last updated: " +
+                    new Date().toLocaleString();
+
+            } catch (error) {
+
+                statusMessage.textContent =
+                    "Connection error: " + error.message;
+
+            } finally {
+
+                Object.keys(passwords).forEach(key => {
+                    passwords[key] = "";
+                });
+
+                refreshButton.disabled = false;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
